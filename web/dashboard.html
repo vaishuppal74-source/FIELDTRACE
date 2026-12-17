@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FIELDTRACE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F3F7F3;
+            color: #102D25;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #102D25;
+            color: white;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .brand-subtitle {
+            color: #8DE2BD;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+        }
+
+        .sidebar-nav {
+            margin-top: 55px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 14px;
+            color: #C5D7CE;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #174C3B;
+            color: white;
+        }
+
+        .logout-button {
+            margin-top: auto;
+            padding: 13px;
+            border: 1px solid #557267;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-button:hover {
+            background: #174C3B;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 38px;
+            display: block;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .breadcrumb,
+        .officer-info {
+            color: #71847A;
+            font-size: 13px;
+        }
+
+        .officer-badge {
+            background: white;
+            padding: 12px 17px;
+            border: 1px solid #E2EBE5;
+            border-radius: 10px;
+        }
+
+        /* WELCOME */
+
+        .welcome-card {
+            display: block;
+            width: 100%;
+            padding: 32px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #174C3B, #16A879);
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .welcome-card h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #E1F5EA;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-card strong {
+            font-size: 14px;
+        }
+
+        /* SECTIONS */
+
+        .section-heading {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+            margin-bottom: 34px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid #E2EBE5;
+            min-width: 0;
+        }
+
+        .stat-card span {
+            color: #71847A;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            margin-top: 14px;
+            color: #174C3B;
+        }
+
+        /* OPERATIONS */
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+
+        .action-card {
+            display: block;
+            background: white;
+            padding: 25px;
+            border: 1px solid #E2EBE5;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #102D25;
+            transition: 0.2s;
+            min-width: 0;
+        }
+
+        .action-card:hover {
+            border-color: #16A879;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(16, 45, 37, 0.07);
+        }
+
+        .action-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .action-card p {
+            color: #71847A;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 215px;
+                min-width: 215px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 22px;
+            }
+
+            .sidebar-nav {
+                margin-top: 22px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .sidebar-nav a {
+                font-size: 12px;
+                padding: 11px;
+            }
+
+            .logout-button {
+                margin-top: 20px;
+            }
+
+            .main-content {
+                padding: 22px;
+            }
+
+            .stats-grid,
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div>
+            <h2 class="brand">FIELDTRACE</h2>
+            <p class="brand-subtitle">DIGITAL FIELD MANAGEMENT</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">⌂ Dashboard</a>
+            <a href="#">▣ Sample Management</a>
+            <a href="#">◎ Evidence Capture</a>
+            <a href="#">✓ Integrity Verification</a>
+            <a href="#">▤ Forensic Reports</a>
+            <a href="#">◷ Audit History</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+            Sign Out →
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="breadcrumb">FIELDTRACE / Overview</p>
+            </div>
+
+            <div class="officer-badge officer-info" id="officerName">
+                Authorized Officer
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <h2>Welcome to FIELDTRACE</h2>
+
+            <p>
+                Your digital workspace for sample management,
+                secure evidence documentation and integrity monitoring.
+            </p>
+
+            <strong>Evidence. Integrity. Accountability.</strong>
+        </section>
+
+        <h2 class="section-heading">System Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Samples</span>
+                <h2>—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Evidence Records</span>
+                <h2>—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Verification Status</span>
+                <h2>—</h2>
+            </div>
+
+        </section>
+
+        <h2 class="section-heading">Operations</h2>
+
+        <section class="actions-grid">
+
+            <a href="#" class="action-card">
+                <div class="action-icon">▣</div>
+                <h3>Sample Management</h3>
+                <p>Register, search and manage field sample records.</p>
+            </a>
+
+            <a href="#" class="action-card">
+                <div class="action-icon">◎</div>
+                <h3>Evidence Capture</h3>
+                <p>Capture and securely document evidence using the camera.</p>
+            </a>
+
+            <a href="#" class="action-card">
+                <div class="action-icon">✓</div>
+                <h3>Integrity Verification</h3>
+                <p>Check evidence integrity using SHA-256 verification.</p>
+            </a>
+
+            <a href="#" class="action-card">
+                <div class="action-icon">▤</div>
+                <h3>Forensic Reports</h3>
+                <p>Generate and access structured forensic reports.</p>
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const token = localStorage.getItem("fieldtrace_token");
+    const officerName = localStorage.getItem("fieldtrace_officer");
+
+    if (!token) {
+        window.location.href = "login.html";
+    }
+
+    if (officerName) {
+        document.getElementById("officerName").textContent =
+            "Officer: " + officerName;
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", function() {
+        localStorage.removeItem("fieldtrace_token");
+        localStorage.removeItem("fieldtrace_officer");
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>

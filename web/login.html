@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102D25">
+    <title>Officer Login | FIELDTRACE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: var(--ivory);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 18px 55px rgba(16, 45, 37, 0.12);
+        }
+
+        .login-symbol {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: var(--deep-green);
+            color: var(--mint);
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .login-card h1 {
+            color: var(--forest);
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .login-subtitle {
+            color: #71847A;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .login-form label {
+            display: block;
+            color: var(--forest);
+            font-size: 13px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DCE7E0;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: #FBFDFB;
+        }
+
+        .login-form input:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(22, 168, 121, 0.10);
+        }
+
+        .login-submit {
+            width: 100%;
+            padding: 15px;
+            margin-top: 27px;
+            border: none;
+            border-radius: 9px;
+            background: var(--emerald);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-submit:hover {
+            background: var(--deep-green);
+        }
+
+        .login-message {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #B54747;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: var(--deep-green);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #E7EEE9;
+            text-align: center;
+            color: #82948A;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-symbol">✦</div>
+
+            <h1>Officer Login</h1>
+            <p class="login-subtitle">
+                Sign in to access the FIELDTRACE digital
+                field management system.
+            </p>
+
+            <form class="login-form" id="loginForm">
+                <label for="email">Officer Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your registered email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="login-submit">
+                    Sign In →
+                </button>
+
+                <p class="login-message" id="loginMessage"></p>
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+            <div class="security-note">
+                AUTHORIZED OFFICER ACCESS ONLY
+            </div>
+        </section>
+    </main>
+
+    <script>
+       
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginMessage.style.color = "#71847A";
+    loginMessage.textContent = "Signing in...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/officers/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Login failed.");
+        }
+
+        localStorage.setItem("fieldtrace_token", data.access_token);
+        localStorage.setItem("fieldtrace_officer", data.officer_name);
+
+        loginMessage.style.color = "#16A879";
+        loginMessage.textContent = "Login successful!";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 800);
+
+    } catch (error) {
+        loginMessage.style.color = "#B54747";
+        loginMessage.textContent = error.message;
+    }
+});
+
+    </script>
+</body>
+</html>
